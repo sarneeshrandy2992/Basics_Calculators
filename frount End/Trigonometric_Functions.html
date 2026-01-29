@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <title>Trigonometric Calculator</title>
+        <style>
+            .button {
+             
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                font-size: 16px;    
+                padding: 10px 20px;
+                margin: 5px;
+                background-color: #03f4ac;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            .button:hover {
+                background-color: #f5f907;
+            }
+            .button1 {
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                text-align: center;
+                font-size: 16px;
+                padding: 20px 50px;
+                margin: 10px;
+                background-color: #03f4ac;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                width: 220px;
+                height: 70px;
+            }
+            .para{
+                text-align: center;
+                color: rgb(7, 97, 80);
+            }
+        </style>
+    </head>
+        <body style="background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%); color: rgb(0, 0, 0);">
+        <h1 style="text-align: center; font-size: 70px; color: rgb(2, 81, 67);">Logarithmic calculate</h1>
+        <h2 class="para">Enter Your value to number and Select your calculate or Select your operator.</h2><br>
+        <div style="text-align: center;">
+            <input class="button"  type="number" id="num1" placeholder="Enter Your number"><br>
+            <br>
+            <button class="button1" onclick="calculate('nlog')">Sin (X)</button><br>
+            <button class="button1" onclick="calculate('lbase')">Cos (X)</button><br>
+            <button class="button1" onclick="calculate('alog')">Tan (X)</button><br>
+            <button class="button1" onclick="calculate('exp')">Exponential: e^x</button><br>
+            <br>
+            <h2 id="result">Result: </h2></br>
+        </div>
+        <script>
+            function calculate(operator) {
+                var num1 = parseFloat(document.getElementById('num1').value);
+                
+                var result;
+                switch(operator) {
+                    case 'nlog':
+                        result = Math.log(num1);
+                        break;
+                    case 'lbase':
+                        result = Math.log10(num1);
+                        break;
+                    case 'alog':
+                        result = Math.exp(num1);
+                        break;
+                    case 'exp':
+                        result =Math.pow(num1,10);
+                        break;
+                    default:
+                        result = 'Invalid operator';
+                    
+                }
+                 document.getElementById('result').innerText = 'Result: ' + result;
+            }
+        </script>  
+        
+    </body>
+</html>

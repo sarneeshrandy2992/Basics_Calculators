@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Angle Mode Converter</title>
+    <style>
+        body {
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            padding: 50px 600px;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            margin: 0;
+            color: rgb(7, 97, 80);
+        }
+        .container {
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            width: 350px;
+            background: white;
+            padding: 20px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+            text-align: center;
+        }
+        input, select, button {
+            
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        h3 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<h1 class="body">Degree & Radian Ca_lcula_tor</h1>
+<div class="container" style="background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);">
+    <h2 >Angle Mode Converter</h2>
+
+    <input type="number" id="value" style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" placeholder="Enter angle value">
+
+    <select id="mode">
+        <option style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" value="DEG">Degree (DEG) → Radian (RAD)</option>
+        <option style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" value="RAD">Radian (RAD) → Degree (DEG)</option>
+    </select>
+
+    <button style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" onclick="convertAngle()">Convert</button>
+
+    <h3 id="result">Result:</h3>
+</div>
+
+<script style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;">
+    function convertAngle() {
+        let value = document.getElementById("value").value;
+        let mode = document.getElementById("mode").value;
+        let result = 0;
+
+        if (value === "") {
+            alert("Please enter a value");
+            return;
+        }
+
+        if (mode === "DEG") {
+            // Degree → Radian
+            result = value * (Math.PI / 180);
+            document.getElementById("result").innerHTML =
+                "Radian (RAD): " + result.toFixed(6);
+        } else {
+            // Radian → Degree
+            result = value * (180 / Math.PI);
+            document.getElementById("result").innerHTML =
+                "Degree (DEG): " + result.toFixed(6);
+        }
+    }
+</script>
+
+</body>
+</html>

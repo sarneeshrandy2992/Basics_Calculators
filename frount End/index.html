@@ -1,0 +1,269 @@
+<html>
+    <head>
+        <title>Calculator</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                color: rgb(5, 82, 71);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+
+            .top-set {
+                position: fixed;
+                top: 10px;
+                left: 10px;
+                font-size: 40px;
+                z-index: 1000;
+            }
+
+            .red-letter {
+                color: rgb(215, 248, 4);
+                font-weight: bold;
+            }
+
+            .signin-button {
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                padding: 10px 20px;
+                background-color: #fff200;
+                color: rgb(5, 82, 71);
+                border: none;
+                cursor: pointer;
+                z-index: 1000;
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                border-radius: 5px;
+            }
+
+            .signin-button:hover {
+                background-color: #ffcc00;
+            }
+
+            .container {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 80px 50px 40px 200px;
+                flex: 1;
+            }
+
+            .container h1 {
+                font-size: 36px;
+                max-width: 400px;
+                line-height: 1.4;
+            }
+
+            .next {
+                color: rgb(5, 82, 71);
+                padding: 50px 10px -10px 30px;
+                text-size-adjust: 50%;
+                font-size: 16px;
+                font-family: Century;
+                max-width: 400px;
+            }
+
+            .button {
+                margin: 30px 40px 40px 20px;
+                color: rgb(3, 180, 193);
+                text-align: center;
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                background-color: yellow;
+                padding: 12px 30px;
+                border: none;
+                cursor: pointer;
+                font-weight: bold;
+                border-radius: 5px;
+            }
+
+            .button:hover {
+                background-color: #ffcc00;
+            }
+            .box-shape {
+                
+                 width: 200px;
+                height: 1000px;
+                 background-color: #00fcf8; 
+                border: 4px solid #00ffee; 
+                border-radius: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                font-size: 18px;
+                font-weight: bold;
+}
+            .fixed-box {
+                position: fixed;
+                display: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 800px;
+                padding: 80px;
+                background-color: #03f4ac;
+                color: rgb(255, 251, 0);
+                border-radius: 8px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                text-align: left;
+                z-index: 1000; 
+                color: black;
+}
+            .nav{
+                padding: 50px -10px 20px 20px;
+                bottom: 20px;
+                right: 10px;
+                z-index: 100;
+                position: relative; 
+                top: -200px;
+                left: -100px;
+            }
+            .rectangle {
+                width: 250px; 
+                height: 100px; 
+                background-color: rgb(246, 255, 0);
+                margin: 10px;
+
+                }
+            .box{
+                width: 400px; 
+                height: 100px; 
+                background-color: rgb(246, 255, 0);
+                padding: 50px -10px 200px 20px;
+                bottom: 100px;
+                right: 20px;
+                z-index: 100;
+                position: relative; 
+                top: -200px; 
+                left: 0px;   
+                bottom: 300px;
+            }
+        .ani_button{
+            margin: -30px 10px 35px -10px;
+                color: rgb(5, 82, 71);
+                text-align: center;
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                background-color: yellow;
+                padding: 10px 20px;
+                border: none;
+                right: 20px;
+                cursor: pointer;
+                font-weight: bold;
+                border-radius: 5px;
+                width: 220px;
+                height: 40px;
+            }
+            .ani_button.hover{
+                background-color: #ffcc00;
+            }
+            .pare{
+                margin: -30px 10px 40px -50px;
+                font-size: 30px;
+                font-weight: bold;
+                font-family: 'Dutch801 XBd BT';
+                color: rgb(255, 255, 255);
+            }
+            .exp{
+                color: rgb(5, 82, 71);
+                margin: -150px 10px 40px 400px;
+                font-size: 20px;
+                font-weight: bold;
+                font-family: 'Dutch801 XBd BT';
+                color: blanchedalmond;
+            }
+            .sub_box{
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                position: fixed;
+                display: fixed;
+                text-align: center ;
+                bottom: 40px;
+                right: 50px;
+                width: 350px;
+                padding: 100px;
+                background-color: #03f4ac;
+                color: rgb(255, 251, 0);
+                border-radius: 8px;
+                box-shadow: 0 100px 80px rgba(0, 0, 0, 0.2);
+                text-align: left;
+                z-index: 1000; 
+                color: rgb(12, 45, 106);
+            }
+            .sub_button{
+                margin: px 10px 35px -10px;
+                color: rgb(5, 82, 71);
+                text-align: center;
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                background-color: yellow;
+                padding: 10px 20px;
+                border: none;
+                right: 20px;
+                cursor: pointer;
+                font-weight: bold;
+                border-radius: 5px;
+                width: 200px;
+                height: 40px;
+            }
+            .text{
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-size: 30px;
+                color: rgb(12, 45, 106);
+            }
+            .text1{
+                
+                text-align: left;
+                max-width: 100px -10px 35px -100px;
+                right: 50px;
+        }
+        </style>
+        
+    </head>
+    <body>
+        <p class="top-set">Caluculater<span class="red-letter">_!</span></p>
+        <button class="signin-button" onclick="window.location.href='Sign_up_page.html'">Sign UP for Free</button>
+        <button class="signin-button" style="right:140px;" onclick="window.location.href='login.html'">Login</button>
+
+        <div class="container">
+            <div>
+                <h1>BUILD <span class="red-letter">&</span> ADD CALCULATOR USING THIS WEBSITE</h1>
+                <p class="next" style="color: rgb(5, 82, 71);">Choose from a bunch of ready to use templates or build your own calculator like Cgpa, Add, Sub, Etc.... without any prior programming knowledge.</p>
+                <button class="button" style="color: rgb(5, 82, 71);right:140px;" onclick="window.location.href='login.html'">TRY FOR FREE</button>
+            </div>
+        </div>
+        
+        <div class="fixed-box">
+            <p class="pare" style="color: rgb(5, 82, 71);">Choose Your Caluclulater</p></br>
+        
+            <button class="ani_button" onclick="alert('please signin')"><i class="fas fa-print"></i> Basic caluclulater</button></br>
+            <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-calculator"></i> Scientific calculator</button></br>
+            <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-code"></i> Programmer calculator</button></br>
+            <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-calculator"></i> GST / Tax Calculator</button></br>
+            <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-percent"></i> Age Calculator</button></br>
+            <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-sack-dollar"></i> Loan EMI Calculator</button></br>
+            <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-ruler-combined"></i> Unit Converter</button></br>
+             <button class="ani_button" onclick="alert('please signin')"><i class="fa-solid fa-magnifying-glass"></i> MORE</button></br>
+
+           
+</div>
+<div class="sub_box">
+    <p class="text">EXAMPLE_$</p></br>
+    <h4 class="text1"><i class="fas fa-print"></i> Basic Calculator</h4>
+    <p >Select a category</p><br>
+    <button class="sub_button" onclick="alert('please signin')"><i class="fa-solid fa-puzzle-piece"></i>  category</button></br>
+    <h4>Value 1</h4>
+    <p>Value 2</p>
+    <button class="sub_button"><i class="fa-solid fa-tag"></i>  value 2</button></br></br>
+    <p>Option</p>
+    <button class="sub_button"><i class="fa-solid fa-square-plus"></i> ADD</button></br>
+</div>
+    </body>
+</html>

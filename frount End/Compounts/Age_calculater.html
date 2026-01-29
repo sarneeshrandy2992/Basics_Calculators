@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+
+    <style>
+        body {
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffee00 100%;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: rgb(7, 97, 80);
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #198b91;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Age Calculator</h2>
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+
+        <button onclick="calculateAge()">Calculate Age</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+<script>
+    function calculateAge() {
+        let dob = document.getElementById("dob").value;
+
+        if (dob === "") {
+            document.getElementById("result").innerHTML = "Please select your birth date!";
+            return;
+        }
+
+        let dobDate = new Date(dob);
+        let today = new Date();
+
+        let ageYears = today.getFullYear() - dobDate.getFullYear();
+        let ageMonths = today.getMonth() - dobDate.getMonth();
+        let ageDays = today.getDate() - dobDate.getDate();
+
+        if (ageDays < 0) {
+            ageMonths--;
+            ageDays += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        }
+
+        if (ageMonths < 0) {
+            ageYears--;
+            ageMonths += 12;
+        }
+
+        document.getElementById("result").innerHTML = 
+            `Your Age: <b>${ageYears}</b> Years, <b>${ageMonths}</b> Months, <b>${ageDays}</b> Days`;
+    }
+</script>
+
+</body>
+</html>

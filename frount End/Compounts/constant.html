@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mathematical Constants</title>
+    <style>
+        body {
+                background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                color: rgb(5, 82, 71);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+        .box {
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            color: rgb(5, 82, 71);
+            width: 350px;
+            
+            padding: 20px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+        button {
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                font-size: 16px;
+                padding: 10px 30px;
+                margin: 7px;
+                background-color: #03f4ac;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+        }
+        button:hover{
+            background-color: #ffd700;
+        }
+        h3 {
+            margin-top: 30px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<h1 style="text-align: center;">Mathematical Constants Calculator</h1>
+<div class="box">
+    <h2>Mathematical Constants</h2>
+    <button onclick="showPi()">π (Pi)</button>
+    <button onclick="showE()">e (Euler's Number)</button>
+    <button onclick="showPhi()">φ (Golden Ratio)</button>
+
+    <h3 id="result">Result:</h3>
+</div>
+
+<script src="constant.js"></script>
+
+</body>
+</html>

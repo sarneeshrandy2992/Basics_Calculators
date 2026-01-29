@@ -1,0 +1,76 @@
+<html>
+    <head>
+        <title>EMI</title>
+        <style>
+            .button {
+             
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                font-size: 16px;
+                padding: 10px 20px;
+                margin: 5px;
+                background-color: #03f4ac;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            .button:hover {
+                background-color: #f5f907;
+            }
+            .button1 {
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                text-align: center;
+                font-size: 16px;
+                padding: 20px 50px;
+                margin: 10px;
+                background-color: #03f4ac;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                width: 220px;
+                height: 60px;
+            }
+            .head{
+              font-size: 70px;
+              font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            }
+            .mail{
+                font-size: 30px;
+            }
+        </style>
+    </head>
+    <body style="background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%); color: rgb(0, 0, 0);text-align: center;color: rgb(13, 103, 86);">
+        <p class="head">Emi <span style="color: #b9a00f;">&</span> Loan  Calculator</p>
+        <input type="number" id="principal" placeholder="Loan Amount" class="button"><br>
+        <input type="number" id="rate" placeholder="Annual Rate (%)" class="button"><br>
+        <input type="number" id="tenure" placeholder="Tenure (Months)" class="button"><br>
+        <button id="calculateBtn" class="button">Calculate</button><br>
+        <span id="emiResult" class="mail"></span>
+        <script>
+            function calculateEMI() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const annualRate = parseFloat(document.getElementById('rate').value);
+            const tenure = parseInt(document.getElementById('tenure').value); 
+            if (isNaN(principal) || isNaN(annualRate) || isNaN(tenure) || tenure <= 0) {
+                document.getElementById('emiResult').innerText = "Please enter valid details.";
+                return;
+            }
+
+            const monthlyRate = annualRate / 12 / 100;
+            const tenureMonths = tenure;
+
+            const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
+                        (Math.pow(1 + monthlyRate, tenureMonths) - 1);
+
+            const totalAmount = emi * tenureMonths;
+            const totalInterest = totalAmount - principal;
+
+            document.getElementById('emiResult').innerText = `Monthly EMI: ₹${emi.toFixed(2)} | Total Interest: ₹${totalInterest.toFixed(2)}`;
+        }
+
+        document.getElementById('calculateBtn').addEventListener('click', calculateEMI);
+
+        </script>
+    </body>
+</html>

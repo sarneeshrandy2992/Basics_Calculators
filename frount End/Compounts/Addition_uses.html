@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Useful Math Functions</title>
+    <style>
+        body {
+                background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                color: rgb(5, 82, 71);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+        .calculator {
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            width: 360px;
+        
+            margin: 80px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        button {
+                font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+                font-weight: bold;
+                font-size: 16px;
+                padding: 10px 30px;
+                margin: 7px;
+                background-color: #03f4ac;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+        }
+        button:hover{
+            background-color: #ffd700;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Useful Math Functions</h2>
+
+    <input type="number" id="num1" style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" placeholder="Enter x or n">
+    <input type="number" id="num2"style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" placeholder="Enter r (for nPr / nCr)">
+
+    <button onclick="inverse()">1 / x</button>
+    <button onclick="absolute()">|x|</button>
+
+    <button onclick="modulus()">Mod (%)</button>
+    <button onclick="factorial()">x!</button>
+
+    <button onclick="permutation()">nPr</button>
+    <button onclick="combination()">nCr</button>
+
+    <button onclick="floorVal()">floor(x)</button>
+    <button onclick="ceilVal()">ceil(x)</button>
+
+    <button onclick="randomNum()" style="width:100%">rand()</button>
+
+    <h3 id="result">Result:</h3>
+</div>
+
+<!-- JS Connection -->
+<script src="script.js"></script>
+
+</body>
+</html>

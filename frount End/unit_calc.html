@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter (Kg ↔ Lbs)</title>
+    <style>
+        body {
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            padding: 50px 600px;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            margin: 0;
+            color: rgb(7, 97, 80);
+        }
+        .converter-container {
+            background: linear-gradient(to bottom, #00ffc8 0%, #ffd700 50%, #ffee00 100%);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .input-group {
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .conversion-info {
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            margin-top: 20px;
+            padding: 15px;
+            border: 0px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: rgb(255, 238, 0);
+            box-shadow: #555;
+        }
+        .h1{
+            font-family: 'Artifakt Element Heavy', Arial, sans-serif;
+            text-align: center;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1 class="h1">Kilogram to Pounds calculator</h1>
+    <div class="converter-container">
+        <h2 >Weight Converter (Kg ↔ Lbs)</h2>
+        
+        <div class="input-group">
+            <label for="kilograms">Kilograms (Kg):</label>
+            <input type="number" id="kilograms" oninput="convert('kg')" style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" placeholder="Enter weight in kg">
+        </div>
+
+        <div class="input-group">
+            <label for="pounds">Pounds (Lbs):</label>
+            <input type="number" id="pounds" oninput="convert('lbs')"  style="font-family: 'Artifakt Element Heavy', Arial, sans-serif;" placeholder="Enter weight in lbs">
+        </div>
+
+        <div class="conversion-info">
+            <p><strong>Conversion Factor:</strong></p>
+            <p>1 Kilogram ≈ 2.20462 Pounds</p>
+        </div>
+    </div>
+
+    <script>
+        const KG_TO_LBS = 2.20462;
+        function convert(source) {
+            const kgInput = document.getElementById('kilograms');
+            const lbsInput = document.getElementById('pounds');
+            if (source === 'kg') {
+                const kgValue = parseFloat(kgInput.value);
+                if (isNaN(kgValue)) {
+                    lbsInput.value = '';
+                    return;
+                }
+                const lbsResult = kgValue * KG_TO_LBS;
+                lbsInput.value = lbsResult.toFixed(3); 
+
+            } else if (source === 'lbs') {
+                const lbsValue = parseFloat(lbsInput.value);
+                if (isNaN(lbsValue)) {
+                    kgInput.value = '';
+                    return;
+                }
+                
+                const kgResult = lbsValue / KG_TO_LBS;
+                kgInput.value = kgResult.toFixed(3);
+            }
+        }
+    </script>
+
+</body>
+</html>
