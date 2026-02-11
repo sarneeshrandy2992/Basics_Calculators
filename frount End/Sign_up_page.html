@@ -98,7 +98,6 @@ function signup(event) {
         return;
     }
 
-    // save user data
     localStorage.setItem("user", JSON.stringify({
         username,
         email,
@@ -110,7 +109,7 @@ function signup(event) {
     msg.innerText = "✅ Sign up successful!";
     msg.style.color = "green";
 
-    // redirect to home
+
     setTimeout(() => {
         window.location.href = "Home.html";
     }, 1000);

@@ -231,7 +231,7 @@
                 border-radius: 5px;
                 width: 250px;
                 height: 100px;
-                justify-content: center; /* Horizontal center */
+                justify-content: center; 
                  align-items: center; 
                 
             }
@@ -309,12 +309,12 @@
 </div>
 <script>
 function logout() {
-    // Remove stored login data
+
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-    sessionStorage.clear(); // optional
+    sessionStorage.clear(); 
 
-    // Redirect to login page
+
     window.location.href = "login.html";
 }
 </script>
